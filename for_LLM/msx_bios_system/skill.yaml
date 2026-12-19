@@ -1,0 +1,5 @@
+name: msx_bios_system
+title: MSX BIOS・システムコーディング
+description: MSX BIOS コール、ワークエリア、フック、入力デバイス、turboR 固有機能のコーディング知識。BIOS を使うプログラムを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: msx_je
+title: MSX-JEコーディング
+description: MSX-JE の制御 API、かな漢字変換の状態遷移、辞書操作のコーディング知識。日本語入力フロントエンドを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

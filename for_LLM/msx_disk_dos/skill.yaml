@@ -1,0 +1,5 @@
+name: msx_disk_dos
+title: MSXディスク・DOSコーディング
+description: MSX-DOS／DOS2 のファンクションコール、FCB、ハンドル API、ディスクドライバ構造のコーディング知識。DOS 向けプログラムやディスクドライバを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

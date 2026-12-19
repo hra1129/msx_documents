@@ -1,0 +1,5 @@
+name: msx_vdp_access
+title: MSX VDPアクセスコーディング
+description: TMS9918、V9938、V9958 のレジスタ、VRAM、画面モード、スプライト、VDPコマンドのコーディング知識。VDP を直接叩くコードを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

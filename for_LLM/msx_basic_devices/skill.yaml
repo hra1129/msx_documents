@@ -1,0 +1,5 @@
+name: msx_basic_devices
+title: MSX-BASICデバイス拡張コーディング
+description: MSX-BASIC のデバイス拡張（DEVICE ヘッダ、要求コード、チャンネルバッファ）のコーディング知識。BASIC から使えるデバイスドライバを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

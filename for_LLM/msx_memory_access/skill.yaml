@@ -1,0 +1,5 @@
+name: msx_memory_access
+title: MSXメモリアクセスコーディング
+description: MSXのスロット、メモリマッパー、メガROMバンク切替、ROMカートリッジ作成のコーディング知識。スロット操作やマッパー制御のコードを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

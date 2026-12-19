@@ -1,0 +1,5 @@
+name: msx_y8960
+title: Y8960コーディング
+description: ユーザー開発の音源チップ「Y8960」の構成、レジスタ、デジタルミキサーとステレオ定位のコーディング知識。Y8960 向けコードを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

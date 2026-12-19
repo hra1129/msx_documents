@@ -1,0 +1,5 @@
+name: msx_sound
+title: MSXサウンドコーディング
+description: PSG（AY-3-8910）、SCC、OPLL（YM2413）のレジスタとドライバ設計のコーディング知識。MSX の音源を直接叩くコードを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: msx_v9968
+title: V9968コーディング
+description: ユーザー設計の VDP「V9968」の拡張レジスタ、新スプライトモード、Geo3D、2台構成のコーディング知識。V9968 向けコードを書くときに使う。
+category: "Work and knowledge"
+include_in_prompt: false
