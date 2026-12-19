@@ -300,5 +300,5 @@ MSX2+ の SUB ROM がデバイス "MEM"（`CALL MEMINI` で初期化、`OPEN "ME
 ## 参照元
 
 - 主素材: `device/BASIC_Device_Extension_Guide.md`（リポジトリ hra1129/msx_documents 相対パス）／ローカル `~/workspace/msx_documents_work/device/BASIC_Device_Extension_Guide.md`（原 貴幸 (HRA!) 著、2026-11-16 発行）。第 7 章の実働サンプル msxport.asm は同フォルダの `BASIC_Device_Samples.zip` 内（本スキル作成時は未展開、ガイド本文の記述に基づく）。
-- 一次資料: MSX-Datapack（アスキー）— Vol.2 第5部第3章（ヘッダ、DEVICE の枠組み、表5.1 要求一覧）、Vol.1 第1部 §1.1.5（起動時走査と SLTATR）、Vol.1 第2部 表2.16（ファイルコントロールブロック）。ローカル OCR 合本 `~/workspace/reference/msx-datapack/MSX-Datapack_all.md` で表5.1・表2.16・PROCNM/DEVICE の各アドレスを照合済み（OCR のため細部の数値は要裏取り。特に FL.SLB の意味は合本でも判読不能で未確認のまま）。
+- 一次資料: MSX-Datapack（アスキー）— Vol.2 第5部第3章（ヘッダ、DEVICE の枠組み、表5.1 要求一覧）、Vol.1 第1部 §1.1.5（起動時走査と SLTATR）、Vol.1 第2部 表2.16（ファイルコントロールブロック）。ローカル OCR 合本 `~/workspace/reference/msx-datapack/MSX-Datapack_all.md` で表5.1・表2.16・PROCNM/DEVICE の各アドレスを照合済み（PROCNM／DEVICE の各アドレスと FL.SLB＝「インタープリタが内部で使用」は 2026-12-19 に照合済み）。
 - 照合資料: MSX Wiki「Develop a program in cartridge ROM」（操作フェーズのレジスタ詳細。装置 ID の範囲だけ Datapack と食い違い、本スキルは Datapack の 0〜3 を採用）。

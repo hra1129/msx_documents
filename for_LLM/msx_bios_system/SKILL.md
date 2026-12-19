@@ -39,7 +39,7 @@ VDP レジスタ・VRAM・VDP コマンドの詳細はスキル `msx_vdp_access`
 | 00E1h | TAPION | ― | ― | ― | カセット読み込み開始（割り込み禁止される） |
 | 00F5h | STMOTR | A＝モータ制御 | ― | ― | カセットのモータ ON/OFF |
 
-行入力の結果はラインバッファ BUF（F55Eh、258 バイト）に格納される（Datapack OCR では F55Dh と読める箇所もあり要裏取り）。
+行入力の結果はラインバッファ BUF（F55Eh、258 バイト）に格納される（Datapack 付録 A.2・テクハン wiki で確定。本文 3 章に F55Dh とあるのは BUFMIN のことで、原典の表記揺れ）。
 
 ### スロット操作コール
 
@@ -87,7 +87,7 @@ VDP レジスタ・VRAM・VDP コマンドの詳細はスキル `msx_vdp_access`
 | FCC9h | SLTATR | スロット／ページごとのアプリケーション有無（64 バイト） |
 | FD09h | SLTWRK | アプリケーション用ワークエリア（128 バイト、1 ページ 2 バイト） |
 
-カナ・カーソル関係（CAPST＝FCABh、カナロック KANAST、CSTYLE 等）は Datapack OCR の読みが揺れているため、使う前に要裏取り。
+カナ・カーソル関係: CSTYLE＝FCAAh、CAPST＝FCABh、カナロック KANAST＝FCACh（2026-12-19 照合済み）。
 
 ### フック
 
@@ -107,17 +107,17 @@ VDP レジスタ・VRAM・VDP コマンドの詳細はスキル `msx_vdp_access`
 
 MSX はタイマ割り込みで 1/60 秒ごとにマトリクスをスキャンし、キーバッファへ文字を溜める。SNSMAT はその物理状態を直接読むもので、**押されているキーのビットが 0** になる（負論理）。
 
-代表的な行（日本語キーボード、bit7→bit0 の順。Datapack 図 6.15 に基づく。OCR 品質のため個別割当ては要裏取り）：
+代表的な行（日本語キーボード、bit7→bit0 の順。Datapack 図 6.15 に基づき、行 1・2・6 は msx.org「Keyboard Matrices」(JIS) と照合済み、2026-12-19）：
 
 | 行 | bit7 | bit6 | bit5 | bit4 | bit3 | bit2 | bit1 | bit0 |
 |---|---|---|---|---|---|---|---|---|
 | 0 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| 1 | ; | ] | [ | \ | = | - | 9 | 8 |
-| 2 | B | A | / | . | , | ` | : | ' |
+| 1 | ; | [ | @ | ¥ | ^ | - | 9 | 8 |
+| 2 | B | A | _ | / | . | , | ] | : |
 | 3 | J | I | H | G | F | E | D | C |
 | 4 | R | Q | P | O | N | M | L | K |
 | 5 | Z | Y | X | W | V | U | T | S |
-| 6 | F3 | F2 | F1 | CODE | CAPS | GRAPH | CTRL | SHIFT |
+| 6 | F3 | F2 | F1 | かな | CAPS | GRAPH | CTRL | SHIFT |
 | 7 | RET | SELECT | BS | STOP | TAB | ESC | F5 | F4 |
 | 8 | → | ↓ | ↑ | ← | DEL | INS | HOME | SPACE |
 
@@ -334,7 +334,7 @@ PSG を直接触って読む場合は、WRTPSG／RDPSG を使い、R15 bit6 の�
   - Vol.1 第 2 章「割り込み」（H.KEYI／H.TIMI、割り込みシーケンス、フックの 2 方式）
   - Vol.2 第 2 章「インタースロットコール」、第 3 章「キーボードインターフェイス」、第 5 部 BIOS コール詳細（RDSLT／WRSLT／CALSLT／ENASLT／CALLF／SNSMAT／GTSTCK／GTTRIG／GTPAD／GTPDL／GICINI／WRTPSG／RDPSG／CHSNS／CHGET／KILBUF／BREAKX ほか）、第 5 章「PSG と音声出力」「汎用入出力インターフェイス」（図 6.20）
   - APPENDIX A.1 BIOS 一覧／A.2 ワークエリア
-  - ※ OCR のため数値・アドレスに誤読がありうる。本書で「要裏取り」とした箇所（BUF のアドレス、CSTYLE／CAPST／KANAST、マトリクス個別割当て）は原典で確認すること
+  - ※ OCR のため数値・アドレスに誤読がありうる。BUF のアドレス、CSTYLE／CAPST／KANAST、マトリクス行 1・2・6 は 2026-12-19 に照合済み。その他の OCR 由来の数値は原典で確認すること
 - MSX turboR BIOS 解析：リポジトリ `turboR/MSX_turboR_BIOS_Analysis.md`（ローカル `~/workspace/msx_documents_work/turboR/MSX_turboR_BIOS_Analysis.md`）
   - 第 2 章 ファームウェア構成とスロット配置、第 3 章 起動シーケンス、第 4 章 CHGCPU／GETCPU、第 5 章 R800 DRAM モードと BIOS コピー、第 6 章 S1990 と周辺デバイス、付録 A アドレス・ポート早見表
 - 関連スキル：`msx_vdp_access`（VDP レジスタ／R#15 の作法）、メモリ・スロットの基礎は `msx_memory_access` 系を参照
